@@ -50,11 +50,11 @@ with lib;
         function fan_pct --argument-names t          # duty-cycle % per the curve
           if test $t -ge 80
             echo 40
-          else if test $t -ge 70
+          else if test $t -ge 75
             echo 30
-          else if test $t -ge 60
+          else if test $t -ge 65
             echo 20
-          else if test $t -ge 50
+          else if test $t -ge 55
             echo 10
           else
             echo 0

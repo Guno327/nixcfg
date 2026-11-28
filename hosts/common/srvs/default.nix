@@ -21,5 +21,7 @@
     ./vanillaplusplus.nix
     ./palworld.nix
     ./obico.nix
+    ./ownfoil.nix
+    ./jdownloader.nix
   ];
 }

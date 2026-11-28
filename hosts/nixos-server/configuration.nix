@@ -260,7 +260,7 @@
     valheim.enable = false;
     finance.enable = true;
     windrose = {
-      enable = true;
+      enable = false;
       inviteCode = "windroseghov";
       steamLogin.enable = true;
     };
@@ -277,6 +277,15 @@
       enable = true;
       address = "100.100.0.3";
       gpu = true;
+    };
+    ownfoil = {
+      enable = true;
+      gamesDir = "/data/switch";
+    };
+    jdownloader = {
+      enable = true;
+      downloadDir = "/data/switch";
+      vpn.enable = false;
     };
   };
 
