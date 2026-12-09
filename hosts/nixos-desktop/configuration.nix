@@ -34,12 +34,23 @@
   networking = {
     hostName = "nixos-desktop";
     nftables.enable = true;
-    networkmanager = {
-      enable = true;
-      dns = lib.mkForce "none";
-      plugins = with pkgs; [
-        networkmanager-openvpn
-      ];
+    useNetworkd = false;
+    useDHCP = false;
+    firewall.enable = false;
+  };
+
+  systemd.network = {
+    enable = true;
+    networks = {
+      "10-eno1" = {
+        matchConfig.Name = "eno1";
+        linkConfig.RequiredForOnline = "routable";
+        networkConfig.LinkLocalAddressing = "no";
+        address = [ "192.168.1.4/24" ];
+        routes = [
+          { Gateway = "192.168.1.1"; }
+        ];
+      };
     };
   };
 
@@ -81,6 +92,7 @@
     flatpak.enable = true;
     dbus.enable = true;
     gnome.gnome-keyring.enable = true;
+    fstrim.enable = true;
 
     # Time
     geoclue2.enable = true;
@@ -132,9 +144,21 @@
     blueman.enable = true;
   };
 
+  # Udev
   boot.initrd.services.udev.rules = ''
     ATTRS{idVendor}=="6964", ATTRS{idProduct}=="0080", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
   '';
+  services.udev = {
+    packages = [
+      (pkgs.writeTextDir "lib/udev/rules.d/70-switch-rcm.rules" ''
+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7321", MODE="0660", TAG+="uaccess"
+      '')
+    ];
+    extraRules = ''
+      ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="bfq"
+    '';
+  };
+
   # Security
   security = {
     polkit.enable = true;

@@ -49,6 +49,7 @@ in
       isSystemUser = true;
       uid = cfg.uid;
       group = "ownfoil";
+      openssh.authorizedKeys.keyFiles = [ ../keys/ownfoil.pub ];
     };
 
     # sops.yaml entry, dotenv style:
@@ -58,6 +59,13 @@ in
     sops.secrets.ownfoil-env = {
       restartUnits = [ "podman-ownfoil.service" ];
     };
+
+    services.openssh.extraConfig = ''
+      Match User ownfoil
+        ForceCommand internal-sftp
+        AllowTcpForwarding no
+        X11Forwarding no
+    '';
 
     systemd.tmpfiles.rules = [
       "d ${cfg.stateDir}        0750 ownfoil ownfoil -"

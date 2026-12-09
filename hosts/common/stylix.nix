@@ -11,7 +11,7 @@
     polarity = "dark";
 
     cursor = {
-      package = pkgs.stable.bibata-cursors;
+      package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Classic";
       size = 16;
     };

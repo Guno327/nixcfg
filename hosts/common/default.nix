@@ -23,7 +23,6 @@
 
   nixpkgs = {
     overlays = [
-      outputs.overlays.stable-packages
     ];
 
     # Configure your nixpkgs instance

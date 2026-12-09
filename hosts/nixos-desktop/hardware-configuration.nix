@@ -5,15 +5,26 @@
   config,
   lib,
   modulesPath,
+  pkgs,
   ...
 }:
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
-
   boot = {
     kernelParams = [
       "video=DP-1:2560x1440@144"
     ];
+    kernel.sysctl = {
+      "vm.dirty_background_bytes" = 67198864;
+      "vm.dirty_bytes" = 268435356;
+
+      "vm.swappiness" = 180;
+      "vm.page-cluster" = 0;
+      "vm.watermark_boost_factor" = 0;
+      "vm.watermark_scale_factor" = 125;
+
+      "vm.vfs_cache_pressure" = 50;
+    };
     initrd = {
       availableKernelModules = [
         "nvme"
@@ -23,13 +34,21 @@
         "usb_storage"
         "sd_mod"
       ];
-      luks.devices."cryptroot".device = "/dev/disk/by-label/NIXENCRYPTED";
+      luks.devices."cryptroot" = {
+        device = "/dev/disk/by-label/NIXENCRYPTED";
+        allowDiscards = true;
+      };
     };
 
     extraModulePackages = [ ];
     supportedFilesystems = [ "ntfs" ];
-    tmp.tmpfsSize = "75%";
+    tmp = {
+      tmpfsSize = "75%";
+      useTmpfs = true;
+    };
   };
+
+  zramSwap.enable = true;
 
   fileSystems = {
     "/" = {
@@ -50,7 +69,28 @@
         "dmask=0077"
       ];
     };
+
+    "/home/gunnar/.switch" = {
+      device = "ownfoil@100.100.0.3:/data/switch/input";
+      fsType = "sshfs";
+      options = [
+        "x-systemd.automount"
+        "noauto"
+        "_netdev"
+        "nofail"
+        "x-systemd.mount-timeout=15s"
+        "allow_other"
+        "uid=1000"
+        "gid=100"
+        "IdentityFile=${config.sops.secrets.ownfoil-sshfs-key.path}"
+        "reconnect"
+        "ServerAliveInterval=15"
+        "ServerAliveCountMax=3"
+      ];
+    };
   };
+  sops.secrets.ownfoil-sshfs-key = { };
+  system.fsPackages = [ pkgs.sshfs ];
 
   swapDevices = [ { device = "/dev/disk/by-label/NIXSWAP"; } ];
 

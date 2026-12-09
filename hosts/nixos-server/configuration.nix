@@ -118,7 +118,7 @@
         networkConfig.LinkLocalAddressing = "no";
         address = [ "192.168.1.3/24" ];
         routes = [
-          { Gateway = "192.168.1.1"; }
+          { Gateway = "192.168.1.1/24"; }
         ];
       };
       "50-br-ex" = {
@@ -283,9 +283,9 @@
       gamesDir = "/data/switch";
     };
     jdownloader = {
-      enable = true;
+      enable = false;
       downloadDir = "/data/switch";
-      vpn.enable = false;
+      vpn.enable = true;
     };
   };
 
