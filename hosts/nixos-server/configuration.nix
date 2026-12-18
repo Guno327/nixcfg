@@ -241,7 +241,6 @@
       webhook.enable = true;
     };
     media.enable = true;
-    nvidia.enable = true;
     satisfactory = {
       enable = false;
       saveDir = "/data/satisfactory";
@@ -276,7 +275,7 @@
     obico = {
       enable = true;
       address = "100.100.0.3";
-      gpu = true;
+      gpu = false;
     };
     ownfoil = {
       enable = true;

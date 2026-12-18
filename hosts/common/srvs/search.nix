@@ -112,7 +112,7 @@ in
             weight = 2;
           };
           "duckduckgo".disabled = false;
-          "brave".disabled = false;
+          "brave".disabled = true;
           "bing".disabled = true;
           "mwmbl".disabled = true;
           "crowdview".disabled = true;
