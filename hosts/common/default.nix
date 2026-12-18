@@ -80,7 +80,7 @@
     resolved = {
       enable = true;
       settings.Resolve = {
-        DNS = lib.mkDefault [ "129.159.121.119#dns.ghov.net" ];
+        DNS = lib.mkDefault [ "157.151.140.5#dns.ghov.net" ];
         DNSOverTLS = lib.mkDefault true;
       };
     };
